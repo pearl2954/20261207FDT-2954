@@ -7,6 +7,12 @@
 4. Keep all media assets and `Code.gs` in the repository; the existing registration portal and Google Forms integration are retained.
 5. Commit changes and wait for GitHub Pages to publish.
 
+## v5 features
+- Team labels are alphabetically ordered as Team A and Team B (formerly Team 1 and Team 2).
+- Operational deadline table with live countdowns for Wednesday reset and Thursday alliance check.
+- Team A members must join K54; Team B members must join NEW before reset.
+- All assigned members must remain in their assigned alliance until before Thursday 23:00 UTC.
+
 ## v4 features
 - Responsive mobile-first and desktop command dashboard.
 - My Assignment lookup with case-insensitive player search.
@@ -25,13 +31,13 @@ GitHub Pages is a static host. Admin edits are stored in the current browser's l
 Edit `deployment-data.json` or use the local admin editor. Each player has `name`, `alliance`, and optional `role`. Supported alliance labels: `AoA`, `BDE`, `LIL`, `IRS`; an empty string means unassigned. Preserve player names exactly as shown in-game.
 
 ## Current roster basis
-- Team 1: 59 listed players.
-- Team 2: 54 listed players.
+- Team A: 59 listed players.
+- Team B: 54 listed players.
 - Total: 113 listed player records; duplicate names across teams are validated and rejected.
-- `Legend oogway`: Team 1 / BDE.
-- `LordKirito`: Team 2 / AoA.
-- `Maize`: Team 1 / AoA.
-- No 60th Team 1 name was supplied in the last confirmed roster text; no name has been invented.
+- `Legend oogway`: Team A / BDE.
+- `LordKirito`: Team B / AoA.
+- `Maize`: Team A / AoA.
+- No 60th Team A name was supplied in the last confirmed roster text; no name has been invented.
 - Roster status is `PROVISIONAL`; no individual attendance confirmations or commander appointments have been inferred.
 
 ## Project files

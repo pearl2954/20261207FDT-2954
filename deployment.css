@@ -226,3 +226,31 @@
  .alliance-badge { color:#111!important; background:#f2f2f2!important; border-color:#999!important; }
  .deployment-foot,.deployment-note { color:#333!important; }
 }
+
+
+/* v5 operational deadline board */
+.deadline-board { padding: clamp(2.2rem,5vw,4.5rem) var(--gutter); background: linear-gradient(135deg,#0b1d2c,#102f43 55%,#091725); border-block:1px solid #4b91a766; }
+.deadline-board-inner { width:min(100%,78rem); margin-inline:auto; }
+.deadline-heading { margin-bottom:1.25rem; }
+.deadline-heading h2 { margin:.35rem 0 .5rem; color:var(--snow-white); font:800 clamp(1.5rem,3vw,2.25rem)/1.1 var(--display); }
+.deadline-heading p,.deadline-footnote { color:var(--frost-text); line-height:1.6; }
+.deadline-table-wrap { overflow-x:auto; border:1px solid #5a8298; background:#061321cc; }
+.deadline-table { width:100%; border-collapse:collapse; min-width:42rem; text-align:left; }
+.deadline-table th { padding:.85rem 1rem; color:#a4f2ff; background:#14334a; font-size:.75rem; letter-spacing:.1em; }
+.deadline-table td { padding:1rem; color:var(--snow-white); border-top:1px solid #34566a; vertical-align:middle; }
+.deadline-table td:first-child strong,.deadline-table td:first-child span { display:block; }
+.deadline-table td:first-child span,.deadline-action-note { margin-top:.35rem; color:var(--frost-text); font-size:.82rem; }
+.deadline-countdown { display:inline-block; color:#a4f2ff; font:700 1.05rem var(--body); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.deadline-expired { color:#ffb4a8; }
+.team-alliance { display:flex; align-items:center; gap:.8rem; margin:.25rem 0; }
+.team-alliance b { min-width:5.2rem; color:#a4f2ff; }
+.team-alliance span strong { color:#f5c36d; }
+.deadline-action-note { display:block; }
+.deadline-footnote { margin:.8rem 0 0; font-size:.78rem; }
+@media(max-width:600px){ .deadline-table { min-width:36rem; } .deadline-table th,.deadline-table td { padding:.75rem .65rem; } }
+
+/* Expired deadline state — matches the existing frost-blue operations board. */
+.deadline-expired-notice { padding:1.15rem 1.25rem; border:1px solid #a4f2ff66; background:#061321cc; color:var(--snow-white); }
+.deadline-expired-notice[hidden], .deadline-table-wrap[hidden], .deadline-table tr[hidden] { display:none!important; }
+.deadline-expired-notice strong { display:block; margin-bottom:.35rem; color:#ffb4a8; font:800 1rem var(--display); letter-spacing:.08em; }
+.deadline-expired-notice span { color:var(--frost-text); line-height:1.6; }

@@ -4,7 +4,7 @@
   "battleDate": "20 DEC 2026",
   "teams": [
     {
-      "id": "TEAM 1",
+      "id": "TEAM A",
       "callsign": "TEAM ALPHA",
       "role": "PRIMARY DEPLOYMENT",
       "players": [
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "id": "TEAM 2",
+      "id": "TEAM B",
       "callsign": "TEAM BRAVO",
       "role": "SECONDARY DEPLOYMENT",
       "players": [
@@ -583,10 +583,15 @@
       ]
     }
   ],
-  "revision": "4.0.0",
+  "revision": "5.0.0",
   "status": "PROVISIONAL",
-  "lastUpdated": "2026-12-15T00:00:00Z",
+  "lastUpdated": "2026-12-15T04:30:00Z",
   "changeLog": [
+    {
+      "date": "2026-12-15",
+      "version": "5.0.0",
+      "change": "Renamed deployment teams to Team A and Team B; added reset and alliance deadlines with live countdowns."
+    },
     {
       "date": "2026-12-15",
       "version": "4.0.0",
