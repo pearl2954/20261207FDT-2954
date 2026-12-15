@@ -54,3 +54,8 @@ Edit `deployment-data.json` or use the local admin editor. Each player has `name
 ## v6.0.1 update
 - Added `TEAM 3 — Join SvS` to the Tuesday Reset row under Required Alliance / Action.
 - Updated the Team 3 display title to `TEAM 3 — SVS` and its message to the requested minimum FDT rewards wording.
+
+
+## v6.0.2 update
+- Removed the separate SVS PARTICIPATION row from the Deployment Deadlines table.
+- Kept the TEAM 3 — Join SvS instruction in the Tuesday Reset row.

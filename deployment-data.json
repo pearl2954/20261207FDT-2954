@@ -620,10 +620,15 @@
       "players": []
     }
   ],
-  "revision": "6.0.1",
+  "revision": "6.0.2",
   "status": "UPDATED",
   "lastUpdated": "2026-12-15T12:00:00Z",
   "changeLog": [
+    {
+      "date": "2026-12-15",
+      "version": "6.0.2",
+      "change": "Removed the separate SVS PARTICIPATION row from the Deployment Deadlines table. Kept TEAM 3 — Join SvS in the Tuesday Reset action."
+    },
     {
       "date": "2026-12-15",
       "version": "6.0.1",
