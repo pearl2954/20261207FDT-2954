@@ -3,7 +3,7 @@
   'use strict';
   const host = document.querySelector('[data-deployment-app]');
   if (!host) return;
-  const STORAGE_KEY = 'fdt2954.roster.localDraft.v5';
+  const STORAGE_KEY = 'fdt2954.roster.localDraft.v6';
   const LOG_KEY = 'fdt2954.roster.localLog.v5';
   const alliances = ['AoA', 'BDE', 'LIL', 'IRS'];
   const allianceColors = { AoA:'#48bdeb', BDE:'#54c99a', LIL:'#e8b85d', IRS:'#b49af2', UNASSIGNED:'#9aaebb' };

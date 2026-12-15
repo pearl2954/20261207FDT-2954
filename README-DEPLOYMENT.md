@@ -59,3 +59,10 @@ Edit `deployment-data.json` or use the local admin editor. Each player has `name
 ## v6.0.2 update
 - Removed the separate SVS PARTICIPATION row from the Deployment Deadlines table.
 - Kept the TEAM 3 — Join SvS instruction in the Tuesday Reset row.
+
+
+## v6.0.3 update (16 Dec 2026)
+- Replaced Team 1 and Team 2 with the latest supplied rosters.
+- Team 1: 60 players; Team 2: 60 players.
+- Preserved Team 3 — SVS, the Tuesday Reset Team 3 action, and all existing portal functionality.
+- Bumped the local draft storage key to v6 so an older browser draft does not override the newly published roster.

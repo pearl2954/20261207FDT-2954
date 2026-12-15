@@ -59,6 +59,11 @@
           "role": ""
         },
         {
+          "name": "Cville",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
           "name": "Darius",
           "alliance": "AoA",
           "role": ""
@@ -140,6 +145,11 @@
         },
         {
           "name": "Kha",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Kong",
           "alliance": "AoA",
           "role": ""
         },
@@ -250,16 +260,6 @@
         },
         {
           "name": "SMaSH",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "spud",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Tangerine",
           "alliance": "AoA",
           "role": ""
         },
@@ -522,11 +522,6 @@
         },
         {
           "name": "Papi",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Papi",
           "alliance": "LIL",
           "role": ""
         },
@@ -546,6 +541,11 @@
           "role": ""
         },
         {
+          "name": "spud",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
           "name": "Styx",
           "alliance": "LIL",
           "role": ""
@@ -553,6 +553,11 @@
         {
           "name": "Talace",
           "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Tangerine",
+          "alliance": "AoA",
           "role": ""
         },
         {
@@ -620,10 +625,15 @@
       "players": []
     }
   ],
-  "revision": "6.0.2",
+  "revision": "6.0.3",
   "status": "UPDATED",
-  "lastUpdated": "2026-12-15T12:00:00Z",
+  "lastUpdated": "2026-12-16T00:00:00Z",
   "changeLog": [
+    {
+      "date": "2026-12-16",
+      "version": "6.0.3",
+      "change": "Updated Team 1 (60 players) and Team 2 (60 players) to the latest supplied rosters. Preserved Team 3 — SVS and all existing portal features."
+    },
     {
       "date": "2026-12-15",
       "version": "6.0.2",
