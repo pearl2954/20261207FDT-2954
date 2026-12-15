@@ -614,16 +614,21 @@
     },
     {
       "id": "TEAM 3",
-      "callsign": "TEAM 3 — SVS SUPPORT",
+      "callsign": "TEAM 3 — SVS",
       "role": "OPEN GROUP · MINIMUM REWARDS",
-      "message": "Help us hit Top 95! If you are not listed in Team 1 or Team 2 but want the minimum SvS rewards, please join Team 3. We need all of you!",
+      "message": "Help us hit Top 95! If you are not listed in Team 1 or Team 2 but want the minimum FDT rewards, please join Team 3. We need all of you!",
       "players": []
     }
   ],
-  "revision": "6.0.0",
+  "revision": "6.0.1",
   "status": "UPDATED",
   "lastUpdated": "2026-12-15T12:00:00Z",
   "changeLog": [
+    {
+      "date": "2026-12-15",
+      "version": "6.0.1",
+      "change": "Added Team 3 — Join SvS to the Tuesday Reset action list and updated the Team 3 — SVS callout with the exact minimum FDT rewards message."
+    },
     {
       "date": "2026-12-15",
       "version": "6.0.0",

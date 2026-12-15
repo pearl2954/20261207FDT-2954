@@ -49,3 +49,8 @@ Edit `deployment-data.json` or use the local admin editor. Each player has `name
 - `deployment.js` — search, filters, dashboard, exports and local admin editor.
 - `Code.gs` — original Google Apps Script, preserved unchanged.
 - `Frostdragon-banner.png`, MP3 and MP4 assets — original media, preserved.
+
+
+## v6.0.1 update
+- Added `TEAM 3 — Join SvS` to the Tuesday Reset row under Required Alliance / Action.
+- Updated the Team 3 display title to `TEAM 3 — SVS` and its message to the requested minimum FDT rewards wording.
