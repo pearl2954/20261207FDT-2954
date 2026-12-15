@@ -7,12 +7,14 @@
 4. Keep all media assets and `Code.gs` in the repository; the existing registration portal and Google Forms integration are retained.
 5. Commit changes and wait for GitHub Pages to publish.
 
-## v5 features
-- Team labels are alphabetically ordered as Team A and Team B (formerly Team 1 and Team 2).
+## v6 features
+- Updated Team 1 (60 players) and Team 2 (59 player records) from the latest supplied rosters.
+- Added open Team 3 for players not listed in Team 1 or Team 2 who want minimum SvS rewards; call to action supports the Top 95 goal.
+- Duplicate display names are allowed when alliance labels differ (e.g. the two supplied Papi entries).
 - Player rosters are sorted A–Z within each team (case-insensitive, with numeric-aware ordering); copied Discord rosters and the admin player selector use the same order.
 - Tuesday reset deadline corrected to Tuesday, 15 December 2026 · 23:59 UTC.
 - Operational deadline table with live countdowns for Wednesday reset and Thursday alliance check.
-- Team A members must join K54; Team B members must join NEW before reset.
+- Team 1 members must join K54; Team 2 members must join NEW before reset.
 - All assigned members must remain in their assigned alliance until before Thursday 23:00 UTC.
 
 ## v4 features
@@ -33,14 +35,12 @@ GitHub Pages is a static host. Admin edits are stored in the current browser's l
 Edit `deployment-data.json` or use the local admin editor. Each player has `name`, `alliance`, and optional `role`. Supported alliance labels: `AoA`, `BDE`, `LIL`, `IRS`; an empty string means unassigned. Preserve player names exactly as shown in-game.
 
 ## Current roster basis
-- Team A: 59 listed players.
-- Team B: 54 listed players.
-- Total: 113 listed player records; duplicate names across teams are validated and rejected.
-- `Legend oogway`: Team A / BDE.
-- `LordKirito`: Team B / AoA.
-- `Maize`: Team A / AoA.
-- No 60th Team A name was supplied in the last confirmed roster text; no name has been invented.
-- Roster status is `PROVISIONAL`; no individual attendance confirmations or commander appointments have been inferred.
+- Team 1: 60 listed player records.
+- Team 2: 59 listed player records.
+- Team 3: open SvS support group; no players supplied yet.
+- Total named roster records: 119.
+- The two supplied Papi entries are retained separately because their alliance labels differ (BDE and LIL).
+- No individual attendance confirmations or commander appointments have been inferred.
 
 ## Project files
 - `index.html` — existing portal plus operations dashboard.

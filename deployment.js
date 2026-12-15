@@ -3,8 +3,8 @@
   'use strict';
   const host = document.querySelector('[data-deployment-app]');
   if (!host) return;
-  const STORAGE_KEY = 'fdt2954.roster.localDraft.v4';
-  const LOG_KEY = 'fdt2954.roster.localLog.v4';
+  const STORAGE_KEY = 'fdt2954.roster.localDraft.v5';
+  const LOG_KEY = 'fdt2954.roster.localLog.v5';
   const alliances = ['AoA', 'BDE', 'LIL', 'IRS'];
   const allianceColors = { AoA:'#48bdeb', BDE:'#54c99a', LIL:'#e8b85d', IRS:'#b49af2', UNASSIGNED:'#9aaebb' };
   let data = null, activeTeam = 'ALL', activeAlliance = 'ALL', query = '', selectedPlayerKey = '';
@@ -16,7 +16,7 @@
   const playerNameCollator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
   const sortPlayers = players => [...players].sort((a,b) => playerNameCollator.compare(a.name, b.name));
   const safeDate = value => { const date = new Date(value); return Number.isNaN(date.getTime()) ? 'NOT SET' : date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase(); };
-  const keyOf = (teamId, name) => `${teamId}::${name}`;
+  const keyOf = (teamId, name, alliance='') => `${teamId}::${name}::${alliance}`;
   const currentPlayers = () => allPlayers().filter(p => (activeTeam==='ALL'||p.teamId===activeTeam) && (activeAlliance==='ALL'||p.alliance===activeAlliance) && (!query || `${p.name} ${p.alliance} ${p.teamId}`.toLocaleLowerCase().includes(query))).sort((a,b) => { const teamOrder=data.teams.findIndex(t=>t.id===a.teamId)-data.teams.findIndex(t=>t.id===b.teamId); return teamOrder || playerNameCollator.compare(a.name,b.name); });
   const allianceClass = name => alliances.includes(name) ? `alliance-${name}` : 'alliance-unknown';
   function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {} }
@@ -45,7 +45,7 @@
       const title=el('h4','',team.callsign); const count=el('strong','team-overview-count',String(team.players.length));
       const label=el('span','team-overview-label','PERSONNEL ASSIGNED');
       const link=el('button','team-overview-link','VIEW PERSONNEL →'); link.type='button'; link.addEventListener('click',()=>{activeTeam=team.id;query='';$('[data-search]').value='';setPressed('.deployment-tab','team',team.id);render();document.getElementById('deployment-personnel').scrollIntoView({behavior:'smooth',block:'start'});});
-      card.append(head,title,count,label,link); wrap.append(card);
+      card.append(head,title,count,label); if(team.message)card.append(el('p','team-overview-message',team.message)); card.append(link); wrap.append(card);
     });
     const summary=$('[data-alliance-overview]'); summary.replaceChildren();
     const counts=Object.fromEntries(alliances.map(a=>[a,0])); allPlayers().forEach(p=>{if(counts[p.alliance]!==undefined)counts[p.alliance]++;});
@@ -76,7 +76,7 @@
       const details=el('details','deployment-team'); details.open=Boolean(query)||activeTeam===team.id||activeTeam==='ALL'&&index===0;
       const summary=el('summary','deployment-team-summary');
       const info=el('span','deployment-team-summary-info');info.append(el('b','',team.callsign),el('small','',`${team.id} // ${team.role||'PERSONNEL UNIT'}`));
-      summary.append(info,el('span','deployment-count',`${filtered.length} / ${team.players.length}`),el('span','team-chevron','⌄')); details.append(summary);
+      summary.append(info,el('span','deployment-count',`${filtered.length} / ${team.players.length}`),el('span','team-chevron','⌄')); details.append(summary); if(team.message)details.append(el('p','deployment-team-message',team.message));
       if(!filtered.length){details.append(el('p','deployment-empty','No personnel match this search.'));}
       else {
         const list=el('ol','deployment-list');
@@ -124,18 +124,18 @@
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(lines.join('\n')).then(done).catch(()=>fallbackCopy(lines.join('\n'),button));else fallbackCopy(lines.join('\n'),button);
   }
   function fallbackCopy(text,button){const area=el('textarea');area.value=text;document.body.append(area);area.select();try{document.execCommand('copy');button.textContent='COPIED TO CLIPBOARD';}catch{button.textContent='COPY NOT AVAILABLE';}area.remove();setTimeout(()=>button.textContent='COPY DISCORD LIST',1800);}
-  function renderAdminSelect(){const select=$('[data-admin-player]');const current=select.value;select.replaceChildren(new Option('Add a new player / choose existing',''));data.teams.forEach(team=>sortPlayers(team.players).forEach(p=>select.add(new Option(`${p.name} — ${team.id}`,keyOf(team.id,p.name)))));if([...select.options].some(o=>o.value===current))select.value=current;}
-  function loadAdminPlayer(){const value=$('[data-admin-player]').value;if(!value)return;const [teamId,...nameParts]=value.split('::');const name=nameParts.join('::');const p=data.teams.find(t=>t.id===teamId)?.players.find(x=>x.name===name);if(!p)return;$('[data-admin-team]').value=teamId;$('[data-admin-name]').value=p.name;$('[data-admin-alliance]').value=p.alliance||'';$('[data-admin-role]').value=p.role||'';}
+  function renderAdminSelect(){const select=$('[data-admin-player]');const current=select.value;select.replaceChildren(new Option('Add a new player / choose existing',''));data.teams.forEach(team=>sortPlayers(team.players).forEach(p=>select.add(new Option(`${p.name} — ${team.id} — ${p.alliance}`,keyOf(team.id,p.name,p.alliance)))));if([...select.options].some(o=>o.value===current))select.value=current;}
+  function loadAdminPlayer(){const value=$('[data-admin-player]').value;if(!value)return;const [teamId,name,alliance]=value.split('::');const p=data.teams.find(t=>t.id===teamId)?.players.find(x=>x.name===name&&x.alliance===alliance);if(!p)return;$('[data-admin-team]').value=teamId;$('[data-admin-name]').value=p.name;$('[data-admin-alliance]').value=p.alliance||'';$('[data-admin-role]').value=p.role||'';}
   function renderLog(){const list=$('[data-admin-log]');list.replaceChildren();let logs=[];try{logs=JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch{}if(!logs.length){list.append(el('li','','No local changes yet.'));return;}logs.forEach(item=>list.append(el('li','',`${safeDate(item.at)} · ${item.message}`)));}
   function exportJSON(){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='deployment-data.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);}
   function savePlayer(){const teamId=$('[data-admin-team]').value,name=$('[data-admin-name]').value.trim(),alliance=$('[data-admin-alliance]').value,role=$('[data-admin-role]').value.trim();if(!name){alert('Enter the exact in-game player name.');return;}const existingKey=$('[data-admin-player]').value;let action='Added';
-    if(existingKey){const [oldTeam,...rest]=existingKey.split('::'),oldName=rest.join('::');const oldTeamObj=data.teams.find(t=>t.id===oldTeam);const idx=oldTeamObj.players.findIndex(p=>p.name===oldName);if(idx>=0){const [old]=oldTeamObj.players.splice(idx,1);const duplicate=data.teams.some(t=>t.players.some(p=>normalize(p.name)===normalize(name)));if(duplicate){oldTeamObj.players.splice(idx,0,old);alert('A player with this name already exists.');return;}data.teams.find(t=>t.id===teamId).players.push({name,alliance,role});action='Updated';}}
-    else {if(allPlayers().some(p=>normalize(p.name)===normalize(name))){alert('This player already exists in the roster. Select the existing player to edit or move them.');return;}data.teams.find(t=>t.id===teamId).players.push({name,alliance,role});}
+    if(existingKey){const [oldTeam,oldName,oldAlliance]=existingKey.split('::');const oldTeamObj=data.teams.find(t=>t.id===oldTeam);const idx=oldTeamObj.players.findIndex(p=>p.name===oldName&&p.alliance===oldAlliance);if(idx>=0){const [old]=oldTeamObj.players.splice(idx,1);const duplicate=data.teams.some(t=>t.players.some(p=>normalize(p.name)===normalize(name)&&normalize(p.alliance)===normalize(alliance))); if(duplicate){oldTeamObj.players.splice(idx,0,old);alert('A player with this name already exists.');return;}data.teams.find(t=>t.id===teamId).players.push({name,alliance,role});action='Updated';}}
+    else {if(allPlayers().some(p=>normalize(p.name)===normalize(name)&&normalize(p.alliance)===normalize(alliance))){alert('This player and alliance already exist in the roster. Select the existing record to edit or move it.');return;}data.teams.find(t=>t.id===teamId).players.push({name,alliance,role});}
     updateRevision(`${action} ${name} (${teamId}, ${alliance||'Unassigned'}).`);renderAdminSelect();$('[data-admin-player]').value='';renderLog();renderOverview();render();
   }
-  function deletePlayer(){const value=$('[data-admin-player]').value;if(!value){alert('Select an existing player first.');return;}const [teamId,...rest]=value.split('::'),name=rest.join('::');if(!confirm(`Delete ${name} from ${teamId}?`))return;const team=data.teams.find(t=>t.id===teamId);team.players=team.players.filter(p=>p.name!==name);updateRevision(`Removed ${name} from ${teamId}.`);renderAdminSelect();clearAdminForm();renderLog();renderOverview();render();}
+  function deletePlayer(){const value=$('[data-admin-player]').value;if(!value){alert('Select an existing player first.');return;}const [teamId,name,alliance]=value.split('::');if(!confirm(`Delete ${name} (${alliance}) from ${teamId}?`))return;const team=data.teams.find(t=>t.id===teamId);team.players=team.players.filter(p=>!(p.name===name&&p.alliance===alliance));updateRevision(`Removed ${name} from ${teamId}.`);renderAdminSelect();clearAdminForm();renderLog();renderOverview();render();}
   function clearAdminForm(){$('[data-admin-player]').value='';$('[data-admin-name]').value='';$('[data-admin-alliance]').value='AoA';$('[data-admin-role]').value='';}
-  function validateImported(candidate){if(!candidate||!Array.isArray(candidate.teams)||candidate.teams.length!==2)throw new Error('JSON must contain exactly two deployment teams.');const seen=new Set();candidate.teams.forEach(team=>{if(!Array.isArray(team.players))throw new Error(`${team.id} has no players array.`);team.players.forEach(p=>{if(!p.name||typeof p.name!=='string')throw new Error('Every player needs a name.');const key=normalize(p.name);if(seen.has(key))throw new Error(`Duplicate player name: ${p.name}`);seen.add(key);if(!alliances.includes(p.alliance)&&p.alliance!=='')throw new Error(`Unsupported alliance for ${p.name}.`);});});return candidate;}
+  function validateImported(candidate){if(!candidate||!Array.isArray(candidate.teams)||candidate.teams.length<1)throw new Error('JSON must contain at least one deployment team.');const seen=new Set();candidate.teams.forEach(team=>{if(!Array.isArray(team.players))throw new Error(`${team.id} has no players array.`);team.players.forEach(p=>{if(!p.name||typeof p.name!=='string')throw new Error('Every player needs a name.');const key=`${normalize(p.name)}::${normalize(p.alliance)}`;if(seen.has(key))throw new Error(`Duplicate player and alliance entry: ${p.name} (${p.alliance}).`);seen.add(key);if(!alliances.includes(p.alliance)&&p.alliance!=='')throw new Error(`Unsupported alliance for ${p.name}.`);});});return candidate;}
   async function init(){
     try{const response=await fetch('./deployment-data.json',{cache:'no-store'});if(!response.ok)throw new Error('Roster data could not be loaded.');data=await response.json();
       try{const draft=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(draft)data=validateImported(draft);}catch{}

@@ -46,7 +46,7 @@
 .deployment-foot { display:flex; justify-content:space-between; gap:.6rem; padding:1rem; border-top:1px solid #7ccde626; color:#7898aa; font-size:.62rem; letter-spacing:.08em; }
 .deployment-jump { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:.6rem .85rem; border:1px solid #65c7e9; border-radius:.35rem; color:#dff8ff; text-decoration:none; font-size:.76rem; font-weight:700; }
 .deployment-jump:hover { background:#123d53; }
-@media(min-width:760px){ .deployment-toolbar { grid-template-columns:minmax(0,1fr) auto; } .deployment-team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:1rem; padding:0 1rem 1rem; } .deployment-team { margin:0; } .deployment-note { padding-inline:1.2rem; } }
+@media(min-width:760px){ .deployment-team-overview { grid-template-columns:repeat(3,minmax(0,1fr)); } .deployment-toolbar { grid-template-columns:minmax(0,1fr) auto; } .deployment-team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:1rem; padding:0 1rem 1rem; } .deployment-team { margin:0; } .deployment-note { padding-inline:1.2rem; } }
 @media(max-width:420px){ .deployment-kicker { font-size:.59rem; letter-spacing:.1em; } .deployment-copy { padding-inline:.65rem; font-size:.65rem; } .deployment-player { grid-template-columns:1.65rem minmax(0,1fr) auto; gap:.35rem; padding-inline:.65rem; } .alliance-badge { padding:.23rem .38rem; } }
 @media(prefers-reduced-motion:reduce){ .deployment * { scroll-behavior:auto!important; transition:none!important; } }
 
@@ -69,6 +69,9 @@
 .overview-live { color:#86d9b4; font-size:.59rem; font-weight:800; letter-spacing:.08em; white-space:nowrap; }
 .overview-live i { display:inline-block; width:.42rem; height:.42rem; margin-right:.35rem; border-radius:50%; background:#64d69c; box-shadow:0 0 0 .22rem #64d69c20; }
 .deployment-team-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+.team-overview-message,.deployment-team-message { margin:.65rem 0; color:#c6e6f4; font-size:.82rem; line-height:1.5; }
+.team-overview-message { min-height:4.8em; }
+.deployment-team-message { padding:.75rem 1rem; border-inline-start:3px solid #e8b85d; background:#102b3c; }
 .team-overview-card { position:relative; overflow:hidden; min-width:0; padding:1rem; border:1px solid #5d9bb34d; border-radius:.65rem; background:linear-gradient(145deg,#12364b,#081a28); }
 .team-overview-2 { background:linear-gradient(145deg,#1a3549,#0a1c2a); }
 .team-overview-top { display:flex; align-items:center; justify-content:space-between; gap:.4rem; }

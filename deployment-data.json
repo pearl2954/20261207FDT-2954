@@ -4,247 +4,12 @@
   "battleDate": "20 DEC 2026",
   "teams": [
     {
-      "id": "TEAM A",
-      "callsign": "TEAM ALPHA",
+      "id": "TEAM 1",
+      "callsign": "TEAM 1",
       "role": "PRIMARY DEPLOYMENT",
       "players": [
         {
-          "name": "Pearl",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "bs_evans",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "PizonsPizza",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Reggie",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "KAOS",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "VonByron",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "santabeliEva",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "SavageDaddy",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "A CE",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Babe",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "gaMBiT",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Mensajes",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Yachiyo",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Isabelle",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Darius",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "SMaSH",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Fish",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Tetsoturo",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Nuken",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Deif",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Kha",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Shotta",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "BIG Daddy",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "HellKat",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Kaari",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Myth",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Wildfire",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "OverLord",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Cinco",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Odezenne",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Legend oogway",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "M4nning88",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Tangerine",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Akteon",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Hendrik",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "VIKING KING",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "TringleBell (Troja)",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Rose",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Pheenya",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "VENOM",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
           "name": "1BrainCellLeft",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "spud",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "ツ亗J03L亗ツ",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "TheREALPhoenix",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Divergent",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "KFC",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Mimikyu",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "samkusama",
           "alliance": "AoA",
           "role": ""
         },
@@ -254,8 +19,48 @@
           "role": ""
         },
         {
+          "name": "A CE",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Akteon",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Babe",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "BIG Daddy",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
           "name": "BigBoss",
           "alliance": "IRS",
+          "role": ""
+        },
+        {
+          "name": "bs_evans",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Callmedaddy",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Cinco",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Darius",
+          "alliance": "AoA",
           "role": ""
         },
         {
@@ -264,18 +69,18 @@
           "role": ""
         },
         {
-          "name": "Hiclasswhttrsh",
-          "alliance": "LIL",
+          "name": "Deif",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Divergent",
+          "alliance": "BDE",
           "role": ""
         },
         {
           "name": "Eggfooyongg",
           "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "MobBossMiya",
-          "alliance": "BDE",
           "role": ""
         },
         {
@@ -289,109 +94,117 @@
           "role": ""
         },
         {
-          "name": "Callmedaddy",
+          "name": "Fish",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "Sharky",
+          "name": "gaMBiT",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Gwyndylyn",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "HellKat",
           "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Hendrik",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Hiclasswhttrsh",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Isabelle",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "KAOS",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "KFC",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Kha",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Legend oogway",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "M4nning88",
+          "alliance": "LIL",
           "role": ""
         },
         {
           "name": "Maize",
           "alliance": "AoA",
           "role": ""
-        }
-      ]
-    },
-    {
-      "id": "TEAM B",
-      "callsign": "TEAM BRAVO",
-      "role": "SECONDARY DEPLOYMENT",
-      "players": [
+        },
         {
-          "name": "Jackieboy",
+          "name": "Mensajes",
           "alliance": "BDE",
           "role": ""
         },
         {
-          "name": "ToothFairy Dct.  Currently theMolarexpress",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Warbringer",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Talace",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Mrs White",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "L u n a",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Beeluga",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Maka",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Mistle Towelie",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Dergo",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Link",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Tosika",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "Zourigue",
+          "name": "Mimikyu",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "sotospwnz",
+          "name": "MobBossMiya",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Myth",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "KING JOEY",
+          "name": "Nuken",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "『TIGER』〆『ITTI』",
+          "name": "Odezenne",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "OverLord",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "Nati",
+          "name": "Pearl",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Pheenya",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "PizonsPizza",
           "alliance": "AoA",
           "role": ""
         },
@@ -401,37 +214,119 @@
           "role": ""
         },
         {
-          "name": "MrJingleYourBell",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "YAWAMODE",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Gwyndylyn",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Chacha",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Lady Lilith",
+          "name": "Reggie",
           "alliance": "BDE",
           "role": ""
         },
         {
-          "name": "Styx",
+          "name": "Rose",
           "alliance": "LIL",
           "role": ""
         },
         {
-          "name": "Yen",
+          "name": "samkusama",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "santabeliEva",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "SavageDaddy",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Sharky",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Shotta",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "SMaSH",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "spud",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Tangerine",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Tetsoturo",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "TheREALPhoenix",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "TringleBell (Troja)",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "VENOM",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "VIKING KING",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "VonByron",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Wildfire",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Yachiyo",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "ツ亗J03L亗ツ",
+          "alliance": "BDE",
+          "role": ""
+        }
+      ]
+    },
+    {
+      "id": "TEAM 2",
+      "callsign": "TEAM 2",
+      "role": "SECONDARY DEPLOYMENT",
+      "players": [
+        {
+          "name": "『TIGER』〆『ITTI』",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "掉進洞裡的兔子",
+          "alliance": "IRS",
+          "role": ""
+        },
+        {
+          "name": "Adrian 1712",
           "alliance": "LIL",
           "role": ""
         },
@@ -441,13 +336,8 @@
           "role": ""
         },
         {
-          "name": "あぁ 残念 あぁ",
+          "name": "Alfin",
           "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Papi",
-          "alliance": "BDE",
           "role": ""
         },
         {
@@ -456,82 +346,22 @@
           "role": ""
         },
         {
-          "name": "HANN",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Alfin",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "moon",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Adrian 1712",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Miras",
-          "alliance": "IRS",
-          "role": ""
-        },
-        {
-          "name": "掉進洞裡的兔子",
-          "alliance": "IRS",
-          "role": ""
-        },
-        {
-          "name": "Kati WarBloom",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Jolany",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "G_7",
-          "alliance": "AoA",
-          "role": ""
-        },
-        {
-          "name": "Tipsy elf",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "MARTHIM",
+          "name": "Beeluga",
           "alliance": "BDE",
           "role": ""
         },
         {
-          "name": "Mia",
+          "name": "Carrot",
           "alliance": "AoA",
           "role": ""
         },
         {
-          "name": "Lemon Supreme",
-          "alliance": "BDE",
-          "role": ""
-        },
-        {
-          "name": "zayid906",
-          "alliance": "IRS",
-          "role": ""
-        },
-        {
-          "name": "Kioway_mbg",
+          "name": "Chacha",
           "alliance": "LIL",
           "role": ""
         },
         {
-          "name": "KaiSora",
+          "name": "COMO",
           "alliance": "AoA",
           "role": ""
         },
@@ -541,28 +371,8 @@
           "role": ""
         },
         {
-          "name": "Marp",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "Jengle Bells",
-          "alliance": "LIL",
-          "role": ""
-        },
-        {
-          "name": "BigB0ss",
-          "alliance": "IRS",
-          "role": ""
-        },
-        {
-          "name": "SarpBey",
-          "alliance": "IRS",
-          "role": ""
-        },
-        {
-          "name": "PetitPrince Hami",
-          "alliance": "LIL",
+          "name": "Dergo",
+          "alliance": "BDE",
           "role": ""
         },
         {
@@ -571,22 +381,254 @@
           "role": ""
         },
         {
-          "name": "Carrot",
+          "name": "G_7",
           "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "HANN",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Jackieboy",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Jengle Bells",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "JinglePurrs",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Jolany",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Kaari",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "KaiSora",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Kati WarBloom",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "KING JOEY",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Kioway_mbg",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "L u n a",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Lady Lilith",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Lemon Supreme",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Link",
+          "alliance": "BDE",
           "role": ""
         },
         {
           "name": "LordKirito",
           "alliance": "AoA",
           "role": ""
+        },
+        {
+          "name": "Maka",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Marp",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "MARTHIM",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "May",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Mia",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Miras",
+          "alliance": "IRS",
+          "role": ""
+        },
+        {
+          "name": "Mistle Towelie",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "moon",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "MrJingleYourBell",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Mrs White",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Nati",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Official",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Papi",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Papi",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "PetitPrince Hami",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "SarpBey",
+          "alliance": "IRS",
+          "role": ""
+        },
+        {
+          "name": "sotospwnz",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Styx",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Talace",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Tipsy elf",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "ToothFairy Dct.  Currently theMolarexpress",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Tosika",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "Warbringer",
+          "alliance": "BDE",
+          "role": ""
+        },
+        {
+          "name": "YAWAMODE",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "Yen",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Yezzie",
+          "alliance": "LIL",
+          "role": ""
+        },
+        {
+          "name": "Yong",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "zayid906",
+          "alliance": "IRS",
+          "role": ""
+        },
+        {
+          "name": "Zourigue",
+          "alliance": "AoA",
+          "role": ""
+        },
+        {
+          "name": "あぁ 残念 あぁ",
+          "alliance": "LIL",
+          "role": ""
         }
       ]
+    },
+    {
+      "id": "TEAM 3",
+      "callsign": "TEAM 3 — SVS SUPPORT",
+      "role": "OPEN GROUP · MINIMUM REWARDS",
+      "message": "Help us hit Top 95! If you are not listed in Team 1 or Team 2 but want the minimum SvS rewards, please join Team 3. We need all of you!",
+      "players": []
     }
   ],
-  "revision": "5.0.0",
-  "status": "PROVISIONAL",
-  "lastUpdated": "2026-12-15T04:30:00Z",
+  "revision": "6.0.0",
+  "status": "UPDATED",
+  "lastUpdated": "2026-12-15T12:00:00Z",
   "changeLog": [
+    {
+      "date": "2026-12-15",
+      "version": "6.0.0",
+      "change": "Replaced Team 1 and Team 2 rosters with the latest supplied lists; added open Team 3 for SvS minimum rewards and the Top 95 push."
+    },
     {
       "date": "2026-12-15",
       "version": "5.0.0",
