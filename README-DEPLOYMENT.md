@@ -9,6 +9,8 @@
 
 ## v5 features
 - Team labels are alphabetically ordered as Team A and Team B (formerly Team 1 and Team 2).
+- Player rosters are sorted A–Z within each team (case-insensitive, with numeric-aware ordering); copied Discord rosters and the admin player selector use the same order.
+- Tuesday reset deadline corrected to Tuesday, 15 December 2026 · 23:59 UTC.
 - Operational deadline table with live countdowns for Wednesday reset and Thursday alliance check.
 - Team A members must join K54; Team B members must join NEW before reset.
 - All assigned members must remain in their assigned alliance until before Thursday 23:00 UTC.

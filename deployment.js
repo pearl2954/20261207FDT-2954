@@ -13,9 +13,11 @@
   const allPlayers = () => data.teams.flatMap(team => team.players.map((player,index) => ({...player, teamId:team.id, index})));
   const total = () => data.teams.reduce((sum,team)=>sum+team.players.length,0);
   const normalize = value => String(value ?? '').trim().toLocaleLowerCase();
+  const playerNameCollator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  const sortPlayers = players => [...players].sort((a,b) => playerNameCollator.compare(a.name, b.name));
   const safeDate = value => { const date = new Date(value); return Number.isNaN(date.getTime()) ? 'NOT SET' : date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase(); };
   const keyOf = (teamId, name) => `${teamId}::${name}`;
-  const currentPlayers = () => allPlayers().filter(p => (activeTeam==='ALL'||p.teamId===activeTeam) && (activeAlliance==='ALL'||p.alliance===activeAlliance) && (!query || `${p.name} ${p.alliance} ${p.teamId}`.toLocaleLowerCase().includes(query)));
+  const currentPlayers = () => allPlayers().filter(p => (activeTeam==='ALL'||p.teamId===activeTeam) && (activeAlliance==='ALL'||p.alliance===activeAlliance) && (!query || `${p.name} ${p.alliance} ${p.teamId}`.toLocaleLowerCase().includes(query))).sort((a,b) => { const teamOrder=data.teams.findIndex(t=>t.id===a.teamId)-data.teams.findIndex(t=>t.id===b.teamId); return teamOrder || playerNameCollator.compare(a.name,b.name); });
   const allianceClass = name => alliances.includes(name) ? `alliance-${name}` : 'alliance-unknown';
   function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {} }
   function addLog(message) { try { const logs=JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); logs.unshift({at:new Date().toISOString(),message}); localStorage.setItem(LOG_KEY,JSON.stringify(logs.slice(0,30))); } catch {} }
@@ -78,9 +80,9 @@
       if(!filtered.length){details.append(el('p','deployment-empty','No personnel match this search.'));}
       else {
         const list=el('ol','deployment-list');
-        filtered.forEach(p=>{
+        sortPlayers(filtered).forEach((p,displayIndex)=>{
           const item=el('li','deployment-player'); item.tabIndex=0; item.setAttribute('role','button'); item.setAttribute('aria-label',`${p.name}, ${p.teamId}, ${p.alliance||'unassigned'}. Open personnel details.`);
-          item.append(el('span','deployment-number',String(p.index+1).padStart(2,'0')));
+          item.append(el('span','deployment-number',String(displayIndex+1).padStart(2,'0')));
           item.append(el('span','deployment-name',p.name));
           const badges=el('span','deployment-badges');
           if(p.role)badges.append(el('span','lead-badge',p.role));
@@ -117,12 +119,12 @@
   function copyRoster(){
     const teams=data.teams.filter(t=>activeTeam==='ALL'||t.id===activeTeam);
     const lines=[`${data.event.toUpperCase()} // STATE ${data.state} // ${data.battleDate}`,`REVISION ${data.revision||'1.0.0'} // ${data.status||'PROVISIONAL'}`];
-    teams.forEach(team=>{const players=team.players.filter(p=>(activeAlliance==='ALL'||p.alliance===activeAlliance)&&(!query||`${p.name} ${p.alliance}`.toLowerCase().includes(query)));lines.push('',`${team.id} — ${team.callsign} (${players.length})`);players.forEach((p,i)=>lines.push(`${String(i+1).padStart(2,'0')}. ${p.name} — ${p.alliance||'UNASSIGNED'}`));});
+    teams.forEach(team=>{const players=sortPlayers(team.players.filter(p=>(activeAlliance==='ALL'||p.alliance===activeAlliance)&&(!query||`${p.name} ${p.alliance}`.toLowerCase().includes(query))));lines.push('',`${team.id} — ${team.callsign} (${players.length})`);players.forEach((p,i)=>lines.push(`${String(i+1).padStart(2,'0')}. ${p.name} — ${p.alliance||'UNASSIGNED'}`));});
     const button=$('[data-copy]');const done=()=>{button.textContent='COPIED TO CLIPBOARD';setTimeout(()=>button.textContent='COPY DISCORD LIST',1800);};
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(lines.join('\n')).then(done).catch(()=>fallbackCopy(lines.join('\n'),button));else fallbackCopy(lines.join('\n'),button);
   }
   function fallbackCopy(text,button){const area=el('textarea');area.value=text;document.body.append(area);area.select();try{document.execCommand('copy');button.textContent='COPIED TO CLIPBOARD';}catch{button.textContent='COPY NOT AVAILABLE';}area.remove();setTimeout(()=>button.textContent='COPY DISCORD LIST',1800);}
-  function renderAdminSelect(){const select=$('[data-admin-player]');const current=select.value;select.replaceChildren(new Option('Add a new player / choose existing',''));data.teams.forEach(team=>team.players.forEach(p=>select.add(new Option(`${p.name} — ${team.id}`,keyOf(team.id,p.name)))));if([...select.options].some(o=>o.value===current))select.value=current;}
+  function renderAdminSelect(){const select=$('[data-admin-player]');const current=select.value;select.replaceChildren(new Option('Add a new player / choose existing',''));data.teams.forEach(team=>sortPlayers(team.players).forEach(p=>select.add(new Option(`${p.name} — ${team.id}`,keyOf(team.id,p.name)))));if([...select.options].some(o=>o.value===current))select.value=current;}
   function loadAdminPlayer(){const value=$('[data-admin-player]').value;if(!value)return;const [teamId,...nameParts]=value.split('::');const name=nameParts.join('::');const p=data.teams.find(t=>t.id===teamId)?.players.find(x=>x.name===name);if(!p)return;$('[data-admin-team]').value=teamId;$('[data-admin-name]').value=p.name;$('[data-admin-alliance]').value=p.alliance||'';$('[data-admin-role]').value=p.role||'';}
   function renderLog(){const list=$('[data-admin-log]');list.replaceChildren();let logs=[];try{logs=JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch{}if(!logs.length){list.append(el('li','','No local changes yet.'));return;}logs.forEach(item=>list.append(el('li','',`${safeDate(item.at)} · ${item.message}`)));}
   function exportJSON(){const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='deployment-data.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);}
