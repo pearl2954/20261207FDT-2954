@@ -706,7 +706,7 @@
             </div>
         </section>
 
-        <!-- Both URLs lead to the same published form. The iframe uses Google's embed mode. -->
+        <!-- Separate workflow: this is the existing team-registration form, not the post-battle feedback form. -->
         <section class="registration" id="registration" aria-labelledby="registration-title" tabindex="-1">
             <div class="frost-rails" aria-hidden="true">
                 <span class="frost-rail rail-top"></span><span class="frost-rail rail-right"></span>
@@ -744,10 +744,7 @@
                         <li>✦ What can we improve?</li>
                         <li>✦ How do we come back stronger?</li>
                     </ul>
-                    <a class="feedback-cta" data-feedback-link
-                       data-form-url="https://docs.google.com/forms/d/1MfdQdLQW1LbELaWvEpJzM4Ac4-GTobPjuM2jh9V53s4/viewform?usp=sf_link"
-                       href="https://docs.google.com/forms/d/1MfdQdLQW1LbELaWvEpJzM4Ac4-GTobPjuM2jh9V53s4/viewform?usp=sf_link"
-                       target="_blank" rel="noopener noreferrer">
+                    <a class="feedback-cta" data-feedback-link href="#feedback">
                        SHARE YOUR BATTLE FEEDBACK <span aria-hidden="true">↗</span>
                     </a>
                     <p class="feedback-note">10 languages available · English responses are used for unified review · Your honest feedback matters</p>
@@ -761,7 +758,7 @@
     </main>
 
     <footer>
-        <p>Official State 2954 Alliance Registration Portal. Powered by Google Forms. Your data is securely transmitted via Google.</p>
+        <p>State 2954 Frostdragon Tyrant · Post-Battle Feedback Portal. Feedback is submitted securely through Google Forms.</p>
     </footer>
 
     <dialog class="trailer-dialog" aria-labelledby="trailer-title">
@@ -1144,18 +1141,24 @@
 
 
     <script>
+      // Single source of truth for the FDT post-battle feedback destination.
+      // Keep this separate from the existing team-registration Google Form above.
       (() => {
+        const POST_BATTLE_FEEDBACK_URL = 'https://forms.gle/2mndm8Fg8iTwPeCcA';
         const link = document.querySelector('[data-feedback-link]');
         if (!link) return;
-        const formUrl = link.dataset.formUrl.trim();
-        if (formUrl && formUrl !== 'PASTE_GOOGLE_FORM_URL_HERE') {
-          link.href = formUrl;
+
+        if (/^https:\/\/forms\.gle\/[A-Za-z0-9_-]+$/.test(POST_BATTLE_FEEDBACK_URL)) {
+          link.href = POST_BATTLE_FEEDBACK_URL;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
+          link.removeAttribute('aria-disabled');
         } else {
+          link.href = '#feedback';
+          link.setAttribute('aria-disabled', 'true');
           link.addEventListener('click', event => {
             event.preventDefault();
-            alert('The feedback form link has not been added yet. Please check back soon.');
+            alert('The post-battle feedback form is temporarily unavailable. Please contact the FDT team.');
           });
         }
       })();

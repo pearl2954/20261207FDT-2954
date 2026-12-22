@@ -1,16 +1,22 @@
 # FDT Post-Battle Feedback
 
-The portal includes a dedicated victory-themed feedback section.
+## Form routing (keep these workflows separate)
 
-## Google Form
-- Editor: https://docs.google.com/forms/d/1MfdQdLQW1LbELaWvEpJzM4Ac4-GTobPjuM2jh9V53s4/edit
-- Responder: https://docs.google.com/forms/d/1MfdQdLQW1LbELaWvEpJzM4Ac4-GTobPjuM2jh9V53s4/viewform
+- **Post-Battle Feedback responder:** https://forms.gle/2mndm8Fg8iTwPeCcA
+- **Existing Team Registration form:** embedded in the `Team registration` section of `index.html`; it is intentionally a different form and must not be replaced by the feedback URL.
 
-The feedback CTA in `index.html` opens the responder URL in a new tab.
-`Code.gs` now targets this form ID while retaining the existing 10-language configuration and English response-normalization/translation workflow.
+The post-battle CTA has one source of truth: `POST_BATTLE_FEEDBACK_URL` in the final script block of `index.html`. Do not duplicate the feedback URL in `href`, `data-*` attributes, or an iframe. The CTA opens the responder form in a new tab. There is currently no feedback iframe, so players cannot accidentally submit feedback through a stale embedded form.
+
+## Apps Script note
+
+`Code.gs` currently targets Form ID `1MfdQdLQW1LbELaWvEpJzM4Ac4-GTobPjuM2jh9V53s4` and contains the existing multilingual team-registration / roster workflow. It is intentionally unchanged by this website-only feedback-link update. Do not change `ACTIVE_FORM_ID` to the feedback form unless the Apps Script is separately redesigned and verified for the feedback questionnaire. This prevents breaking the existing registration trigger and roster pipeline.
+
+The feedback short URL could not be resolved from this environment, so the destination's underlying Form ID and its response-processing trigger have not been independently verified. Before launch, open the short URL as an owner and confirm that it is the intended 10-language post-battle questionnaire and that its own response destination / translation automation is active.
 
 ## Artwork
-`FDT-Post-Battle-Victory.png` is the supplied Screenshot 2026-12-22 183830 image, used as the post-battle victory hero artwork.
+
+`FDT-Post-Battle-Victory.png` is used as the post-battle victory hero artwork.
 
 ## Deploy
-Upload the updated project files to the same GitHub Pages repository, preserving the existing project structure and media assets. If the Apps Script project is deployed separately, verify its installable form-submit trigger is attached to this form and its linked response spreadsheet before relying on automated processing.
+
+Upload the updated project files to the same GitHub Pages repository, preserving the existing project structure and media assets. For this fix, the changed files are `index.html` and this README. The Apps Script project is not modified.
