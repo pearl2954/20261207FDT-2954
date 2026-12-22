@@ -20,3 +20,10 @@ The feedback short URL could not be resolved from this environment, so the desti
 ## Deploy
 
 Upload the updated project files to the same GitHub Pages repository, preserving the existing project structure and media assets. For this fix, the changed files are `index.html` and this README. The Apps Script project is not modified.
+
+
+## Post-battle feedback landing page update (22 Dec 2026)
+
+- The public page is now focused on Post-Battle Feedback. Team Registration, deployment roster/team directory, and operational deadline sections have been removed from the page.
+- The hero countdown now ends at 00:00 Taiwan time at the end of Sunday 27 December 2026 (2026-12-27T16:00:00Z).
+- The countdown displays the deadline in Asia/Taipei time.
